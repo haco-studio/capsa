@@ -1,0 +1,26 @@
+name: Release PR
+
+# Opens or refreshes the one rolling release PR, as a draft, through colophon's
+# reusable workflow. See docs/guides/publishing.md.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [edited]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  release-pr:
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: x7c1/colophon/.github/workflows/release-pr.yml@96cd1a61febd0e15e726d176bc3acfd52c12f0f5 # v0.4.0
+    with:
+      version-scheme: semver
+      prerelease-id: next
+      # Every package carries the version of the repository's release.
+      version-writer: command
+      version-command: npm version "$COLOPHON_VERSION" --no-git-tag-version --workspaces --ignore-scripts

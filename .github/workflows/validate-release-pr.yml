@@ -1,0 +1,19 @@
+name: Validate Release PR
+
+# Holds a release PR to its title and summary rules once it is ready for
+# review. Every other pull request passes. See docs/guides/publishing.md.
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+
+permissions: {}
+
+jobs:
+  validate:
+    permissions:
+      contents: read
+    uses: x7c1/colophon/.github/workflows/validate-release-pr.yml@96cd1a61febd0e15e726d176bc3acfd52c12f0f5 # v0.4.0
+    with:
+      version-scheme: semver
+      prerelease-id: next

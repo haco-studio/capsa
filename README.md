@@ -19,4 +19,4 @@ Then install a package with `npm install @haco-studio/<package>`.
 
 ## Documentation
 
-- [Publishing a package](docs/guides/publishing.md): how to publish a package to GitHub Packages with the Publish workflow.
+- [Publishing a package](docs/guides/publishing.md): how a release PR publishes the packages to GitHub Packages.

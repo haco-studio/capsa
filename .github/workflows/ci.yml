@@ -2,9 +2,12 @@ name: CI
 
 on:
   push:
+    # Other branches run CI through their pull requests.
     branches:
-      - '**'
+      - main
   pull_request:
+    # ready_for_review runs the jobs skipped while the release PR was a draft.
+    types: [opened, synchronize, reopened, ready_for_review]
 
 # 同じ PR に push し直したら、走っている古い実行を取り消す。main への push は実行ごとに別のグループにして、
 # 取り消しも待ちもさせない（同じグループで待てる実行は 1 つだけで、続けて push すると間の実行が捨てられる）。
@@ -17,6 +20,8 @@ permissions:
 
 jobs:
   check:
+    # A draft release PR is not judged until someone marks it ready for review.
+    if: ${{ !(github.event_name == 'pull_request' && github.event.pull_request.draft && startsWith(github.head_ref, 'release/')) }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
