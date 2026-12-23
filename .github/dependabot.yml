@@ -30,3 +30,11 @@ updates:
       npm-minor-and-patch:
         applies-to: version-updates
         update-types: [minor, patch]
+    ignore:
+      # The @girs/* major follows the GNOME Shell version the consuming
+      # extensions target: 4.x is GNOME Shell 50, 5.x is 51. Building against
+      # types for a newer Shell lets calls to APIs missing from the older one
+      # compile. So the major is moved by hand, once the extensions target the
+      # newer Shell. The peer range of a package may already accept it.
+      - dependency-name: "@girs/*"
+        update-types: ["version-update:semver-major"]

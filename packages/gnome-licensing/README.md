@@ -28,6 +28,8 @@ The modules are ES modules that import `gi://` libraries, so the extension is ex
 
 The type declarations import from `gi://Gio` and `gi://Adw`. Declare those modules in the extension through the `@girs/*` packages listed as peer dependencies.
 
+The peer range accepts `@girs/*` 4.x (GNOME Shell 50) and 5.x (GNOME Shell 51), so each extension moves to the newer types on its own schedule. List all five packages in the extension's own `devDependencies`, on the same major version. npm installs a peer dependency that the extension does not list at the newest version in the range, which mixes 5.x types into an extension that is on 4.x.
+
 ## Parameters
 
 Everything specific to an extension is passed in by that extension:
