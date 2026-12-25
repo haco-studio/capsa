@@ -31,4 +31,4 @@ After a package's first publish, check its visibility in the package settings on
 ## Repository settings
 
 - Settings › Actions › General: allow GitHub Actions to create pull requests. The release PR is opened with `GITHUB_TOKEN`
-- `validate / release-pr` is a required check of `main`, next to `all-green`
+- `validate / release-pr` is a required check of `main`, next to `ci-green`
